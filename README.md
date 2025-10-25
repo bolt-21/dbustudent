@@ -1,119 +1,297 @@
-# DBU Student Council Election Website
+# Debre Berhan University Student Union Management System
 
-## Quick Start Guide
+A comprehensive web-based platform for managing student union activities, elections, clubs, complaints, and communications at Debre Berhan University.
 
-### 🚀 Running the Backend Server
+## 🎯 System Overview
 
-1. **Navigate to backend directory:**
+This system provides **four distinct login dashboards** for different user roles:
+
+### 1. 👨‍🎓 Student Dashboard
+- Register and create account
+- Join and participate in clubs
+- Vote in student elections
+- View latest news and announcements
+- Submit and track complaints
+- Personal dashboard with activity tracking
+
+### 2. 👔 President Admin Dashboard
+- **Username**: `dbu10101020`
+- **Password**: `Admin123#`
+- **Capabilities**:
+  - Approve clubs created by club admins
+  - Create elections
+  - Post news announcements
+  - Resolve complaints
+  - Upload documents to complaints
+  - View system-wide statistics
+
+### 3. 🏛️ Club Admin Dashboard
+- **Username**: `dbu10101015`
+- **Password**: `Admin1234#`
+- **Capabilities**:
+  - Create new clubs
+  - Manage existing clubs
+  - View posts
+  - Write complaints
+  - Upload documents
+
+### 4. 📚 Academic Affairs Dashboard
+- **Username**: `dbu10101016`
+- **Password**: `Admin12345#`
+- **Capabilities**:
+  - Join clubs
+  - Vote in elections
+  - Post academic-related news
+  - Resolve academic-related complaints
+  - Upload documents to complaints
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js (v16 or higher)
+- MongoDB Atlas account (or local MongoDB)
+- npm or yarn
+
+### Installation Steps
+
+1. **Clone the repository**
 ```bash
-cd "C:\Users\m\Desktop\dbu student councel\project\project\project\backend"
+git clone <repository-url>
+cd student-union-system
 ```
 
-2. **Install dependencies (if not already installed):**
+2. **Install dependencies**
 ```bash
+# Install frontend dependencies
 npm install
-```
 
-3. **Configure email (Important!):**
-   - Open `.env` file
-   - Replace `your_gmail_app_password_here` with your Gmail App Password
-   - Get Gmail App Password:
-     1. Go to Gmail → Manage Account → Security
-     2. Enable 2-Factor Authentication
-     3. Go to App Passwords
-     4. Generate password for "Mail"
-     5. Copy the 16-character password
-
-4. **Start the server:**
-```bash
-# Development mode (with auto-restart)
-npm run dev
-
-# Or production mode
-npm start
-```
-
-5. **Verify server is running:**
-   - Check console for "✅ Server running on port 5000"
-   - Visit http://localhost:5000/health to check status
-   - Should see MongoDB connection success
-
-### 🌐 Frontend Setup
-
-1. **Install dependencies:**
-```bash
+# Install backend dependencies
+cd backend
 npm install
+cd ..
 ```
 
-2. **Start development server:**
-```bash
-npm run dev
-```
+3. **Configure MongoDB Database**
 
-3. **Open browser:**
-   - Visit http://localhost:5173 (or the port shown in console)
+Create or update `backend/.env` file with your MongoDB Atlas URI:
 
-## 🔧 Key Features Implemented
-
-### ✅ For Admin Users:
-- **Club Admin Management**: Create club admins with username/password
-- **Email Notifications**: Welcome emails sent automatically
-- **Election Timer**: Real-time countdown for elections
-- **Contact Management**: Receive email notifications from students
-
-### ✅ For Club Admins:
-- **Dedicated Login**: Separate login system for club admins
-- **Member Management**: Approve/reject members, assign roles
-- **Event Management**: Create and manage club events
-- **Dashboard**: Overview of club statistics
-
-### ✅ For Students:
-- **Registration/Login**: Username format: dbu12345678
-- **Club Applications**: Apply to join clubs
-- **Elections**: Vote in active elections with live timer
-- **Contact Forms**: Send messages to admin (triggers email)
-- **Password Recovery**: Forgot password functionality
-
-## 📧 Email Configuration
-
-**IMPORTANT**: The system sends emails to: **getabalewamtataw11@gmail.com**
-
-Update `.env` file:
 ```env
-EMAIL_PASSWORD=your_16_character_app_password_here
+# Server Configuration
+PORT=5000
+NODE_ENV=development
+
+# Database Configuration
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/student_union_db
+
+# JWT Configuration
+JWT_SECRET=your_super_secret_jwt_key_here_make_it_very_long_and_secure
+JWT_EXPIRE=7d
+
+# Email Configuration (Optional)
+EMAIL_PASSWORD=your_gmail_app_password_here
+
+# File Upload Configuration
+MAX_FILE_SIZE=5242880
+UPLOAD_PATH=./uploads
 ```
 
-## 🔐 Default Admin Credentials
+**⚠️ IMPORTANT**: Replace `MONGODB_URI` with your actual MongoDB Atlas connection string!
 
-The system creates a default admin user automatically:
-- **Username**: admin
-- **Password**: admin123
-- **Email**: admin@dbu.edu.et
+4. **Start the Backend Server**
+```bash
+cd backend
+npm run dev
+```
 
-**⚠️ Change these credentials after first login!**
+You should see:
+```
+✅ MongoDB Connected: cluster0.xxxxx.mongodb.net
+✅ Database: student_union_db
+✅ Admin created: dbu10101020
+✅ Admin created: dbu10101015
+✅ Admin created: dbu10101016
+✅ Server running on port 5000
+```
+
+5. **Start the Frontend (in a new terminal)**
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:5173`
+
+## 🔐 Login Instructions
+
+1. Navigate to `http://localhost:5173/login`
+2. Select your role from the four options:
+   - **Student** - Register first, then login
+   - **President Admin** - Use `dbu10101020` / `Admin123#`
+   - **Club Admin** - Use `dbu10101015` / `Admin1234#`
+   - **Academic Affairs** - Use `dbu10101016` / `Admin12345#`
+3. Enter credentials and click "Login"
+4. You'll be redirected to your role-specific dashboard
+
+## 📋 Password Requirements
+
+All passwords must meet these requirements:
+- Minimum 8 characters
+- At least one uppercase letter (A-Z)
+- At least one lowercase letter (a-z)
+- At least one digit (0-9)
+- At least one special character (!@#$%^&*)
+
+Example valid password: `Admin123#`
+
+## 🎨 Features by Role
+
+### President Admin Can:
+✅ Approve clubs that are created by club admins
+✅ Create and manage elections
+✅ Post news and announcements
+✅ Upload documents to complaints
+✅ Resolve all types of complaints
+✅ View system-wide analytics
+
+### Club Admin Can:
+✅ Create new student clubs
+✅ Manage their clubs
+✅ See all posts and news
+✅ Write and submit complaints
+✅ Upload documents
+
+### Academic Affairs Can:
+✅ Join clubs as a member
+✅ Vote in student elections
+✅ Post academic-related news
+✅ Upload documents to complaints
+✅ Resolve academic-related complaints only
+
+### Students Can:
+✅ Register and create accounts
+✅ Join clubs
+✅ Vote in elections
+✅ View news and announcements
+✅ Submit complaints
+
+## 🗂️ Project Structure
+
+```
+student-union-system/
+├── backend/
+│   ├── middleware/          # Auth, validation, error handling
+│   ├── models/              # MongoDB schemas (User, Club, Election, etc.)
+│   ├── routes/              # API endpoints
+│   │   ├── auth.js          # Authentication routes
+│   │   ├── clubs.js         # Club management
+│   │   ├── elections.js     # Election management
+│   │   ├── complaints.js    # Complaint handling
+│   │   └── ...
+│   ├── utils/               # Helper functions
+│   │   └── createAdmin.js   # Auto-create admin accounts
+│   └── server.js            # Express server setup
+├── src/
+│   ├── components/
+│   │   ├── Admin/           # Admin dashboard components
+│   │   ├── Auth/            # Login/Register components
+│   │   ├── Dashboard/       # User dashboards
+│   │   └── Pages/           # Other pages
+│   ├── contexts/            # React contexts (Auth, Notifications)
+│   ├── services/            # API service layer
+│   └── App.jsx              # Main app with routing
+└── public/                  # Static assets
+```
+
+## 🔧 Technology Stack
+
+### Frontend
+- React 18.3
+- React Router v7.7
+- Tailwind CSS (for styling)
+- Framer Motion (animations)
+- Lucide React (icons)
+- React Hot Toast (notifications)
+
+### Backend
+- Node.js & Express
+- MongoDB with Mongoose
+- JWT Authentication
+- bcryptjs (password hashing)
+- Express Validator
+- Multer (file uploads)
+- Nodemailer (email)
+
+## 🔒 Security Features
+
+- JWT-based authentication with role-based access control
+- Password hashing with bcrypt (12 rounds)
+- Account lockout after 5 failed login attempts
+- Input validation and sanitization
+- Rate limiting on API endpoints
+- CORS protection
+- Helmet security headers
+- Protected routes on frontend and backend
 
 ## 📱 API Endpoints
 
-Server runs on: **http://localhost:5000**
+### Authentication
+- `POST /api/auth/register` - Register new student
+- `POST /api/auth/login` - Universal login (all roles)
+- `GET /api/auth/profile` - Get user profile
 
-Key endpoints:
-- `POST /api/auth/login` - Student login
-- `POST /api/auth/admin-login` - Admin login  
-- `POST /api/club-admin/login` - Club admin login
-- `POST /api/club-admin/create` - Create club admin (admin only)
-- `GET /api/club-management/dashboard` - Club admin dashboard
-- `GET /api/elections/:id/timer` - Election timer
-- `POST /api/contact` - Send contact message
+### Clubs
+- `GET /api/clubs` - List all clubs
+- `POST /api/clubs` - Create new club (club admin)
+- `PUT /api/clubs/:id/approve` - Approve club (president admin)
 
-## 🔍 Health Check
+### Elections
+- `GET /api/elections` - List elections
+- `POST /api/elections` - Create election (president admin)
+- `POST /api/elections/:id/vote` - Cast vote
 
-Visit: http://localhost:5000/health
+### Complaints
+- `GET /api/complaints` - List complaints
+- `POST /api/complaints` - Submit complaint
+- `PUT /api/complaints/:id/resolve` - Resolve complaint (admin)
 
-## 📚 Full Documentation
+### News
+- `GET /api/news` - List news
+- `POST /api/news` - Post news (president/academic affairs)
 
-See `SYSTEM_DOCUMENTATION.md` for complete API documentation.
+## 🐛 Troubleshooting
+
+### Backend won't start
+- Check that MongoDB URI is correct in `backend/.env`
+- Ensure MongoDB Atlas cluster is running and accessible
+- Verify all backend dependencies are installed (`npm install`)
+
+### Can't login
+- Verify the backend server is running on port 5000
+- Check browser console for error messages
+- Ensure you're using the correct credentials from this README
+- Verify your password meets all requirements
+
+### Admin accounts not created
+- Check backend console logs for error messages
+- Manually verify in MongoDB that users collection exists
+- Try deleting existing users and restarting backend
+
+## 📝 Additional Documentation
+
+- [ADMIN_CREDENTIALS.md](./ADMIN_CREDENTIALS.md) - Complete credential reference
+- [SYSTEM_DOCUMENTATION.md](./SYSTEM_DOCUMENTATION.md) - System architecture details
+
+## 📧 Support
+
+For issues or questions:
+- Check the troubleshooting section above
+- Review the backend console logs
+- Verify MongoDB connection
+- Ensure all dependencies are installed
+
+## 📄 License
+
+This project is licensed under the MIT License.
 
 ---
 
-**Status**: ✅ Ready to use  
-**Contact**: getabalewamtataw11@gmail.com
+**Built for Debre Berhan University Student Union** 🎓

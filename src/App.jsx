@@ -55,12 +55,20 @@ function AppContent() {
             }
           />
 
-          {/* Protected Routes */}
+          {/* Protected Routes - Role-based Dashboard Routing */}
           <Route
             path="/dashboard"
             element={
               <ProtectedRoute>
-                <Dashboard />
+                {user?.role === 'president_admin' ? (
+                  <Navigate to="/president" replace />
+                ) : user?.role === 'club_admin' ? (
+                  <Navigate to="/club-admin" replace />
+                ) : user?.role === 'academic_affairs' ? (
+                  <Navigate to="/academic-affairs" replace />
+                ) : (
+                  <Dashboard />
+                )}
               </ProtectedRoute>
             }
           />
@@ -129,6 +137,30 @@ function AppContent() {
               <ProtectedRoute>
                 <AdminRoute requiredRole="president_admin">
                   <PresidentDashboard />
+                </AdminRoute>
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Club Admin Routes */}
+          <Route
+            path="/club-admin"
+            element={
+              <ProtectedRoute>
+                <AdminRoute requiredRole="club_admin">
+                  <AdminDashboard />
+                </AdminRoute>
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Academic Affairs Routes */}
+          <Route
+            path="/academic-affairs"
+            element={
+              <ProtectedRoute>
+                <AdminRoute requiredRole="academic_affairs">
+                  <AdminDashboard />
                 </AdminRoute>
               </ProtectedRoute>
             }

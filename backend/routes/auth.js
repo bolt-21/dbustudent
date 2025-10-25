@@ -107,7 +107,7 @@ router.post("/register", validateUserRegistration, async (req, res) => {
 	}
 });
 
-// @desc    Login user (Student)
+// @desc    Universal Login (All Roles)
 // @route   POST /api/auth/login
 // @access  Public
 router.post("/login", validateUserLogin, async (req, res) => {
@@ -126,7 +126,7 @@ router.post("/login", validateUserLogin, async (req, res) => {
 			});
 		}
 
-		console.log('User found:', user.username, 'Active:', user.isActive, 'Locked:', user.isLocked);
+		console.log('User found:', user.username, 'Role:', user.role, 'Active:', user.isActive, 'Locked:', user.isLocked);
 
 		// Check if account is locked
 		if (user.isLocked && user.lockUntil > Date.now()) {
@@ -161,7 +161,7 @@ router.post("/login", validateUserLogin, async (req, res) => {
 
 		if (!isMatch) {
 			console.log('Password mismatch for:', username);
-			
+
 			// Increment login attempts
 			user.loginAttempts = (user.loginAttempts || 0) + 1;
 			if (user.loginAttempts >= 5) {
@@ -169,7 +169,7 @@ router.post("/login", validateUserLogin, async (req, res) => {
 				user.lockUntil = Date.now() + 30 * 60 * 1000;
 			}
 			await user.save();
-			
+
 			return res.status(401).json({
 				success: false,
 				message: "Invalid credentials",
@@ -183,10 +183,18 @@ router.post("/login", validateUserLogin, async (req, res) => {
 		user.lastLogin = new Date();
 		await user.save();
 
-		// Generate token
-		const token = generateToken(user._id);
+		// Generate token with role information
+		const token = jwt.sign(
+			{
+				id: user._id,
+				role: user.role,
+				isAdmin: user.isAdmin
+			},
+			process.env.JWT_SECRET,
+			{ expiresIn: process.env.JWT_EXPIRE || "7d" }
+		);
 
-		console.log('Login successful:', username);
+		console.log('Login successful:', username, 'Role:', user.role);
 		return res.json({
 			success: true,
 			message: "Login successful",
@@ -200,6 +208,7 @@ router.post("/login", validateUserLogin, async (req, res) => {
 				year: user.year,
 				role: user.role || 'student',
 				isAdmin: user.isAdmin,
+				permissions: user.permissions,
 				profileImage: user.profileImage,
 			},
 		});

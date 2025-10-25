@@ -32,16 +32,18 @@ export const AuthProvider = ({ children }) => {
       setLoading(true);
       const response = await apiService.login({ username, password });
 
-      const studentUser = {
+      const userData = {
         ...response.user,
         token: response.token,
-        isAdmin: response.user.role === "admin" || response.user.isAdmin,
+        role: response.user.role || 'student',
+        isAdmin: response.user.isAdmin || false,
+        permissions: response.user.permissions || {},
       };
 
-      localStorage.setItem("user", JSON.stringify(studentUser));
-      setUser(studentUser);
+      localStorage.setItem("user", JSON.stringify(userData));
+      setUser(userData);
 
-      return studentUser;
+      return userData;
     } catch (error) {
       throw error;
     } finally {

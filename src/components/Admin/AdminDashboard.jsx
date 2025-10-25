@@ -100,32 +100,96 @@ export function AdminDashboard() {
   // President Admin specific actions
   const presidentAdminActions = [
     {
-      title: 'Create New Club',
-      description: 'Create a new student club',
+      title: 'Approve Clubs',
+      description: 'Review and approve new clubs',
       icon: Building2,
       color: 'bg-blue-600',
       action: () => navigate('/clubs')
     },
     {
-      title: 'Create New Election',
+      title: 'Create Election',
       description: 'Set up a new student election',
       icon: Vote,
       color: 'bg-green-600',
       action: () => navigate('/elections')
     },
     {
-      title: 'Manage Clubs',
-      description: 'View and manage all clubs',
+      title: 'Post News',
+      description: 'Create announcements',
+      icon: FileText,
+      color: 'bg-purple-600',
+      action: () => navigate('/latest')
+    },
+    {
+      title: 'Resolve Complaints',
+      description: 'Review and resolve complaints',
+      icon: MessageSquare,
+      color: 'bg-orange-600',
+      action: () => navigate('/complaints')
+    },
+  ];
+
+  // Club Admin specific actions
+  const clubAdminActions = [
+    {
+      title: 'Create Club',
+      description: 'Create a new student club',
       icon: Building2,
+      color: 'bg-blue-600',
+      action: () => navigate('/clubs')
+    },
+    {
+      title: 'Manage Clubs',
+      description: 'View and manage your clubs',
+      icon: Settings,
       color: 'bg-purple-600',
       action: () => navigate('/clubs')
     },
     {
-      title: 'Election Overview',
-      description: 'Monitor election progress',
-      icon: BarChart3,
-      color: 'bg-indigo-600',
+      title: 'View Posts',
+      description: 'See club posts',
+      icon: FileText,
+      color: 'bg-green-600',
+      action: () => navigate('/latest')
+    },
+    {
+      title: 'Write Complaint',
+      description: 'Submit a complaint',
+      icon: MessageSquare,
+      color: 'bg-orange-600',
+      action: () => navigate('/complaints')
+    },
+  ];
+
+  // Academic Affairs specific actions
+  const academicAffairsActions = [
+    {
+      title: 'Join Clubs',
+      description: 'Browse and join clubs',
+      icon: Building2,
+      color: 'bg-blue-600',
+      action: () => navigate('/clubs')
+    },
+    {
+      title: 'Vote in Elections',
+      description: 'Cast your vote',
+      icon: Vote,
+      color: 'bg-green-600',
       action: () => navigate('/elections')
+    },
+    {
+      title: 'Post Academic News',
+      description: 'Share academic updates',
+      icon: FileText,
+      color: 'bg-purple-600',
+      action: () => navigate('/latest')
+    },
+    {
+      title: 'Resolve Academic Complaints',
+      description: 'Handle academic issues',
+      icon: MessageSquare,
+      color: 'bg-orange-600',
+      action: () => navigate('/complaints')
     },
   ];
 
@@ -161,7 +225,11 @@ export function AdminDashboard() {
   ];
 
   // Choose actions based on user role
-  const actionsToShow = user?.role === 'president_admin' ? presidentAdminActions : quickActions;
+  const actionsToShow =
+    user?.role === 'president_admin' ? presidentAdminActions :
+    user?.role === 'club_admin' ? clubAdminActions :
+    user?.role === 'academic_affairs' ? academicAffairsActions :
+    quickActions;
 
   if (loading) {
     return (
@@ -180,13 +248,18 @@ export function AdminDashboard() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">
-            {user?.role === 'president_admin' ? 'President Admin Dashboard' : 'Admin Dashboard'}
+            {user?.role === 'president_admin' ? 'President Admin Dashboard' :
+             user?.role === 'club_admin' ? 'Club Admin Dashboard' :
+             user?.role === 'academic_affairs' ? 'Academic Affairs Dashboard' :
+             'Admin Dashboard'}
           </h1>
           <p className="text-gray-600 mt-1">Welcome back, {user?.name}</p>
           <div className="flex items-center mt-2">
             <Shield className="w-4 h-4 text-blue-600 mr-1" />
             <span className="text-sm text-blue-600 font-medium">
-              {user?.role === 'president_admin' ? 'President Administrator' : 
+              {user?.role === 'president_admin' ? 'President Administrator' :
+               user?.role === 'club_admin' ? 'Club Administrator' :
+               user?.role === 'academic_affairs' ? 'Academic Affairs Admin' :
                user?.role === 'admin' ? 'System Administrator' : 'Admin User'}
             </span>
           </div>

@@ -5,46 +5,38 @@ const bcrypt = require("bcryptjs");
 
 const createDefaultAdmin = async () => {
   try {
-    // Create additional admin users with different roles
+    // Create admin users with specific roles as requested
     const additionalAdmins = [
-      {
-        name: "System Administrator",
-        username: "dbu10101030",
-        email: "admin@dbu.edu.et",
-        password: "Admin123#",
-        role: "admin",
-        isAdmin: true,
-        department: "Administration",
-        year: "1st Year",
-      },
       {
         name: "President Admin",
         username: "dbu10101020",
         email: "president@dbu.edu.et",
         password: "Admin123#",
-        role: "admin",
+        role: "president_admin",
         isAdmin: true,
         department: "Student Affairs",
         year: "1st Year",
       },
       {
-        name: "Demo Admin",
-        username: "dbu10101011",
-        email: "demoadmin@dbu.edu.et",
-        password: "Admin123#",
-        role: "admin",
-        isAdmin: true,
-        department: "Administration",
+        name: "Club Admin",
+        username: "dbu10101015",
+        email: "clubadmin@dbu.edu.et",
+        password: "Admin1234#",
+        role: "club_admin",
+        isAdmin: false,
+        isClubAdmin: true,
+        department: "Student Activities",
         year: "1st Year",
       },
       {
-        name: "Clubs Admin",
-        username: "dbu10101040",
-        email: "clubs@dbu.edu.et",
-        password: "Admin123#",
-        role: "admin",
-        isAdmin: true,
-        department: "Student Activities",
+        name: "Academic Affairs Admin",
+        username: "dbu10101016",
+        email: "academic@dbu.edu.et",
+        password: "Admin12345#",
+        role: "academic_affairs",
+        isAdmin: false,
+        isAcademicAffairs: true,
+        department: "Academic Affairs",
         year: "1st Year",
       },
     ];
@@ -72,18 +64,20 @@ const createDefaultAdmin = async () => {
         // UPDATE EXISTING ADMIN to ensure proper privileges
         await User.findOneAndUpdate(
           { username: adminData.username },
-          { 
-            isAdmin: true,
-            role: 'admin',
+          {
+            isAdmin: adminData.isAdmin || false,
+            role: adminData.role,
             isActive: true,
             isLocked: false,
             loginAttempts: 0,
             lockUntil: undefined,
-            password: hashedPassword, // Update password
-            name: adminData.name, // Ensure name is correct
-            email: adminData.email, // Ensure email is correct
+            password: hashedPassword,
+            name: adminData.name,
+            email: adminData.email,
             department: adminData.department,
-            year: adminData.year
+            year: adminData.year,
+            isClubAdmin: adminData.isClubAdmin || false,
+            isAcademicAffairs: adminData.isAcademicAffairs || false
           }
         );
         console.log(`✅ Admin privileges updated for: ${adminData.username}`);
